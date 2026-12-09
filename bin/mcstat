@@ -740,6 +740,20 @@ def cmd_vpn(args_cmd):
     return 1
 
 
+def cmd_histo(args_cmd):
+    """mcstat histo [pseudo] | clear — historique des joueurs."""
+    if args_cmd and args_cmd[0] == "clear":
+        for f in (LOG_FILE, STATE_FILE):
+            try:
+                f.unlink()
+            except OSError:
+                pass
+        print(f"{fg(*C_DIM)}historique effacé ({LOG_FILE}, {STATE_FILE}){RESET}")
+        return 0
+    print_histo(args_cmd[0] if args_cmd else None)
+    return 0
+
+
 def cmd_server(args_cmd):
     """mcstat server — affiche ; mcstat server <ip>[:port] — définit ; reset — défaut."""
     if not args_cmd:
@@ -812,39 +826,111 @@ def record_players(names):
     return events
 
 
-def print_histo():
-    """Résumé de l'historique des joueurs vu par mcstat."""
+def fmt_dur(sec):
+    """Durée lisible : 45 s, 12 min, 1h24, 2j 5h."""
+    sec = int(sec)
+    if sec < 60:
+        return f"{sec} s"
+    if sec < 3600:
+        return f"{sec // 60} min"
+    if sec < 86400:
+        return f"{sec // 3600}h{sec % 3600 // 60:02d}"
+    return f"{sec // 86400}j {sec % 86400 // 3600}h"
+
+
+def load_events():
+    """pseudo -> [(ts, 'join'|'leave')] triés ; ignore les lignes invalides."""
+    per = {}
     if not LOG_FILE.exists():
+        return per
+    try:
+        lines = LOG_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return per
+    for line in lines:
+        try:
+            e = json.loads(line)
+            per.setdefault(e["name"], []).append((e["ts"], e["event"]))
+        except (ValueError, KeyError, TypeError):
+            continue
+    for evs in per.values():
+        evs.sort()
+    return per
+
+
+def sessions_of(events):
+    """[(début, fin|None)] — fin None = session ouverte (dernier event = join)."""
+    out, open_ts = [], None
+    for ts, ev in events:
+        if ev == "join":
+            if open_ts is not None:
+                out.append((open_ts, ts))  # join sans leave : on clot la session
+            open_ts = ts
+        elif ev == "leave" and open_ts is not None:
+            out.append((open_ts, ts))
+            open_ts = None
+    if open_ts is not None:
+        out.append((open_ts, None))
+    return out
+
+
+def online_players():
+    try:
+        return set(json.loads(STATE_FILE.read_text()))
+    except (OSError, ValueError):
+        return set()
+
+
+def print_histo(name=None):
+    """mcstat histo [pseudo] — résumé global ou détail des sessions d'un joueur."""
+    per = load_events()
+    if not per:
         print(f"{fg(*C_DIM)}Aucun historique — lance d'abord 'mcstat' ou 'mcstat -w'.{RESET}")
         return
-    stats = {}  # name -> [joins, last_ts, last_event]
-    try:
-        for line in LOG_FILE.read_text(encoding="utf-8").splitlines():
-            e = json.loads(line)
-            s = stats.setdefault(e["name"], [0, 0, ""])
-            if e["event"] == "join":
-                s[0] += 1
-            if e["ts"] >= s[1]:
-                s[1], s[2] = e["ts"], e["event"]
-    except (OSError, ValueError) as ex:
-        print(f"{fg(*C_RED)}log illisible : {ex}{RESET}")
-        return
-    try:
-        online = set(json.loads(STATE_FILE.read_text()))
-    except (OSError, ValueError):
-        online = set()
+    online, tags, now = online_players(), load_tags(), int(time.time())
 
-    tags = load_tags()
+    if name:
+        evs = per.get(name)
+        if not evs:
+            print(f"{fg(*C_RED)}{name} inconnu de l'historique{RESET}")
+            return
+        sess = sessions_of(evs)
+        joins = sum(1 for _, e in evs if e == "join")
+        total = sum((b or now) - a for a, b in sess)
+        state = (f"{fg(*C_GREEN)}● en ligne{RESET}" if name in online
+                 else f"{fg(*C_DIM)}○ hors ligne{RESET}")
+        print(f"{fg(*C_PURPLE)}⛏  {BOLD}{name}{RESET}  {state}  "
+              f"{fg(*C_DIM)}{joins} connexions · {fmt_dur(total)} de jeu{RESET}\n")
+        for a, b in sess[-15:][::-1]:
+            d0 = time.strftime("%d/%m %H:%M", time.localtime(a))
+            if b is None:
+                print(f"  {fg(*C_GREEN)}{d0} → en cours{RESET}  {fg(*C_DIM)}({fmt_dur(now - a)}){RESET}")
+            else:
+                d1 = time.strftime("%H:%M", time.localtime(b))
+                print(f"  {fg(*C_DIM)}{d0} → {d1}{RESET}  {fg(*C_DIM)}({fmt_dur(b - a)}){RESET}")
+        if len(sess) > 15:
+            print(f"  {fg(*C_DIM)}… {len(sess) - 15} sessions plus anciennes{RESET}")
+        return
+
+    rows = []  # (name, joins, total_s, last_ts, session_ouverte, debut_session)
+    for n, evs in per.items():
+        sess = sessions_of(evs)
+        total = sum((b or now) - a for a, b in sess)
+        joins = sum(1 for _, e in evs if e == "join")
+        open_s = sess[-1] if sess and sess[-1][1] is None else None
+        rows.append((n, joins, total, evs[-1][0], open_s is not None and n in online,
+                     open_s[0] if open_s else 0))
+    rows.sort(key=lambda r: (not r[4], -r[3]))  # en ligne d'abord, puis dernier passage
+
     print(f"{fg(*C_PURPLE)}⛏  {BOLD}Historique des joueurs{RESET}  {fg(*C_DIM)}({LOG_FILE}){RESET}\n")
-    for name in sorted(stats, key=lambda n: -stats[n][1]):
-        joins, last_ts, _ = stats[name]
-        when = time.strftime("%d/%m %H:%M", time.localtime(last_ts))
-        if name in online:
-            tag = f"{fg(*C_GREEN)}● en ligne{RESET}"
+    for n, joins, total, last_ts, is_on, since in rows:
+        if is_on:
+            st = f"{fg(*C_GREEN)}● en ligne depuis {fmt_dur(now - since)}{RESET}"
         else:
-            tag = f"{fg(*C_DIM)}dernier passage {when}{RESET}"
-        badge = f" {fg(*C_YELLOW)}★ {tags[name]}{RESET}" if name in tags else ""
-        print(f"  {BOLD}{name:<20}{RESET}{badge} {tag}  {fg(*C_DIM)}· {joins} connexion{'s' if joins > 1 else ''}{RESET}")
+            st = f"{fg(*C_DIM)}dernier passage {time.strftime('%d/%m %H:%M', time.localtime(last_ts))}{RESET}"
+        badge = f" {fg(*C_YELLOW)}★ {tags[n]}{RESET}" if n in tags else ""
+        print(f"  {BOLD}{n:<20}{RESET}{badge} {st}  "
+              f"{fg(*C_DIM)}· {joins} connexion{'s' if joins > 1 else ''} · {fmt_dur(total)} de jeu{RESET}")
 
     accounts = load_accounts()
     if accounts:
@@ -921,7 +1007,7 @@ def once(args, history=None):
     except (OSError, ValueError, ConnectionError, json.JSONDecodeError) as e:
         if history is not None:
             history.append(None)
-        events = record_players(None)  # serveur down = plus personne en ligne
+        events = []  # erreur réseau : on ne touche pas à l'état (évite join/leave parasites)
         if args.json:
             print(json.dumps({"online": False, "error": str(e)}))
             return 1, None, events
@@ -981,7 +1067,7 @@ def main():
     if args.cmd:
         dispatch = {"bot": cmd_bot, "bots": lambda _: cmd_bots(),
                     "msg": cmd_msg, "chat": cmd_chat, "run": cmd_run,
-                    "histo": lambda _: print_histo() or 0,
+                    "histo": cmd_histo,
                     "server": cmd_server,
                     "vpn": cmd_vpn,
                     "connect": lambda a: cmd_vpn(["connect"]) if a and a[0] == "vpn" else 2,

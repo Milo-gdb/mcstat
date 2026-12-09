@@ -34,7 +34,9 @@ mcstat                      # statut du serveur (en ligne, joueurs, ping, état)
 mcstat -w                   # mode watch (TUI, refresh 5 s)
 mcstat -w 30 --host IP --port 25565
 mcstat --json               # sortie machine
-mcstat --histo              # historique des joueurs vus
+mcstat histo                # historique : sessions, temps de jeu, en ligne
+mcstat histo <pseudo>       # sessions détaillées d'un joueur
+mcstat histo clear          # purge l'historique
 mcstat bot <pseudo> [mdp]   # connecte un bot en jeu
 mcstat bot stop [pseudo]    # déconnecte un/tous les bots
 mcstat run bot <n> [délai]  # vague de n bots générés (défaut : 1 / 15 s)
