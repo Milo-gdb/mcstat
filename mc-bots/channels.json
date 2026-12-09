@@ -1,0 +1,650 @@
+{
+ "exposure:clear_rendering_cache": {
+  "version": "1",
+  "flow": 1
+ },
+ "platform:clientbound_entity_data": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:show_exposure_command": {
+  "version": "1",
+  "flow": 1
+ },
+ "starcatcher:fishing_completed": {
+  "version": "1",
+  "flow": 0
+ },
+ "smallships:server_open_cannon_screen": {
+  "version": "1",
+  "flow": 0
+ },
+ "treechop:server_update_chops": {
+  "version": "treechop",
+  "flow": 1
+ },
+ "cosmeticarmorreworked:open_normal_inv": {
+  "version": "5",
+  "flow": 0
+ },
+ "exposure:active_camera_remove": {
+  "version": "1",
+  "flow": 1
+ },
+ "travelersbackpack:update_recipe": {
+  "version": "travelersbackpack",
+  "flow": 1
+ },
+ "lootr:area_entity_symc": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "kaleidoscope_cookery:simple_c2s": {
+  "version": "1.0.0",
+  "flow": 0
+ },
+ "treechop:server_confirm_settings": {
+  "version": "treechop",
+  "flow": 1
+ },
+ "starcatcher:fishing_started": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_set_cannon_ammo_type": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:capture_start_debug_rgb": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:active_camera_deactivate": {
+  "version": "1",
+  "flow": null
+ },
+ "immersive_melodies:note_broadcast_request": {
+  "version": "1",
+  "flow": 0
+ },
+ "immersive_melodies:open_menu_request": {
+  "version": "1",
+  "flow": 0
+ },
+ "kaleidoscope_chinesefood:text_edit_update": {
+  "version": "1",
+  "flow": 0
+ },
+ "smallships:server_set_sail_state": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:create_chromatic_exposure": {
+  "version": "1",
+  "flow": 1
+ },
+ "kaleidoscope_tavern:clear_shaker": {
+  "version": "1.0.0",
+  "flow": 0
+ },
+ "smallships:server_shoot_ground_cannon": {
+  "version": "1",
+  "flow": 0
+ },
+ "starcatcher:open_message": {
+  "version": "1",
+  "flow": 1
+ },
+ "starcatcher:cb_active_tournament_update": {
+  "version": "1",
+  "flow": 1
+ },
+ "bountifulfares:trellis_sync": {
+  "version": "1",
+  "flow": null
+ },
+ "wdutils:multi_entry_sync": {
+  "version": "1",
+  "flow": 1
+ },
+ "bountifulfares:trellis_empty": {
+  "version": "1",
+  "flow": null
+ },
+ "corpse:switch_inventory_page": {
+  "version": "0",
+  "flow": 0
+ },
+ "travelersbackpack:filter_tags": {
+  "version": "travelersbackpack",
+  "flow": 0
+ },
+ "spudaciousshops:toggle_sync": {
+  "version": "1",
+  "flow": null
+ },
+ "bountifulfares:trellis_plant": {
+  "version": "1",
+  "flow": null
+ },
+ "exposure:camera_stand_set_rotations": {
+  "version": "1",
+  "flow": 1
+ },
+ "immersive_melodies:melody_request": {
+  "version": "1",
+  "flow": 0
+ },
+ "spudaciousshops:shop_self_demote": {
+  "version": "1",
+  "flow": null
+ },
+ "smallships:server_update_ship_control": {
+  "version": "1",
+  "flow": 0
+ },
+ "kaleidoscope_grilling:threading_recipe_sync": {
+  "version": "2",
+  "flow": 1
+ },
+ "smallships:server_ship_detach": {
+  "version": "1",
+  "flow": 0
+ },
+ "treechop:client_request_settings": {
+  "version": "treechop",
+  "flow": 0
+ },
+ "exposure:exposure_request": {
+  "version": "1",
+  "flow": 0
+ },
+ "bountifulfares:ceramic_dish_empty": {
+  "version": "1",
+  "flow": null
+ },
+ "exposure_catalog:send_exposure_thumbnail": {
+  "version": "1",
+  "flow": 1
+ },
+ "fastbench:recipe": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_toggle_ship_sail": {
+  "version": "1",
+  "flow": 0
+ },
+ "travelersbackpack:supporter_badge_serverbound": {
+  "version": "travelersbackpack",
+  "flow": 0
+ },
+ "vanillabackport:update_spear_swing": {
+  "version": "1",
+  "flow": 0
+ },
+ "nexuslib:sync_cape": {
+  "version": "1",
+  "flow": 1
+ },
+ "bountifulfares:use_artisan_brush_in_inventory": {
+  "version": "1",
+  "flow": null
+ },
+ "cosmeticarmorreworked:sync_slot": {
+  "version": "5",
+  "flow": 1
+ },
+ "immersive_melodies:track_toggle_message": {
+  "version": "1",
+  "flow": 0
+ },
+ "smallships:server_open_ship_screen": {
+  "version": "1",
+  "flow": 0
+ },
+ "corpse:transfer_items": {
+  "version": "0",
+  "flow": 0
+ },
+ "smallships:client_ship_impact": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_dockyard_repair": {
+  "version": "1",
+  "flow": 0
+ },
+ "travelersbackpack:send_message": {
+  "version": "travelersbackpack",
+  "flow": 1
+ },
+ "smallships:client_sail_impact": {
+  "version": "1",
+  "flow": 1
+ },
+ "vanillabackport:nautilus_screen_open": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_dockyard_select_ship": {
+  "version": "1",
+  "flow": 0
+ },
+ "kaleidoscope_flora:mid_air_jump": {
+  "version": "1",
+  "flow": 0
+ },
+ "corpse:open_additional_items": {
+  "version": "0",
+  "flow": 0
+ },
+ "vanillabackport:tracked_waypoint": {
+  "version": "1",
+  "flow": 1
+ },
+ "lootr:open_container": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "spudaciousshops:shop_tab_sync_response": {
+  "version": "1",
+  "flow": null
+ },
+ "exposure:active_camera_set_setting": {
+  "version": "1",
+  "flow": 0
+ },
+ "starcatcher:fps_seen": {
+  "version": "1",
+  "flow": 0
+ },
+ "kaleidoscope_compat:arm_recipe_sync": {
+  "version": "1",
+  "flow": 1
+ },
+ "inventorysorter:action_message": {
+  "version": "1",
+  "flow": 0
+ },
+ "treechop:server_permissions": {
+  "version": "treechop",
+  "flow": 1
+ },
+ "exposure_catalog:send_exposure_infos": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:shutter_opened": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_dockyard_apply": {
+  "version": "1",
+  "flow": 0
+ },
+ "starcatcher:cb_clear_tournament": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:camera_stand_turn": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:interplanar_projection_finished": {
+  "version": "1",
+  "flow": 0
+ },
+ "wdutils:data_entry_sync": {
+  "version": "1",
+  "flow": 1
+ },
+ "kaleidoscope_world_liquor:friends_drink": {
+  "version": "1",
+  "flow": 1
+ },
+ "bountifulfares:ceramic_dish_item": {
+  "version": "1",
+  "flow": null
+ },
+ "bountifulfares:ceramic_block_color": {
+  "version": "1",
+  "flow": null
+ },
+ "exposure:active_camera_release": {
+  "version": "1",
+  "flow": 0
+ },
+ "starcatcher:set_editable_message": {
+  "version": "1",
+  "flow": 0
+ },
+ "corpse:open_history": {
+  "version": "0",
+  "flow": 1
+ },
+ "smallships:server_dockyard_build": {
+  "version": "1",
+  "flow": 0
+ },
+ "starcatcher:sign_guide": {
+  "version": "1",
+  "flow": 0
+ },
+ "kaleidoscope_chinesefood:contraption_block_data": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:capture_start": {
+  "version": "1",
+  "flow": 1
+ },
+ "immersive_melodies:item_action_message": {
+  "version": "1",
+  "flow": 0
+ },
+ "smallships:server_shoot_ship_cannon": {
+  "version": "1",
+  "flow": 0
+ },
+ "nexuslib:set_cape": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:open_camera_attachments": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure_catalog:open_catalog": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:camera_stand_stop_controlling": {
+  "version": "1",
+  "flow": 1
+ },
+ "immersive_melodies:note_message": {
+  "version": "1",
+  "flow": 1
+ },
+ "kaleidoscope_chinesefood:text_edit_open": {
+  "version": "1",
+  "flow": 1
+ },
+ "immersive_melodies:upload_melody_request": {
+  "version": "1",
+  "flow": 0
+ },
+ "cosmeticarmorreworked:set_flag": {
+  "version": "5",
+  "flow": 0
+ },
+ "exposure:active_camera_on_stand_set": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:client_config_sync": {
+  "version": "1",
+  "flow": 1
+ },
+ "travelersbackpack:filter_settings": {
+  "version": "travelersbackpack",
+  "flow": 0
+ },
+ "travelersbackpack:sync_attachment": {
+  "version": "travelersbackpack",
+  "flow": 1
+ },
+ "exposure:album_sign": {
+  "version": "1",
+  "flow": 0
+ },
+ "cosmeticarmorreworked:sync_flag": {
+  "version": "5",
+  "flow": 1
+ },
+ "exposure:unique_sound_play": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_dockyard_rename": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:exposure_data": {
+  "version": "1",
+  "flow": 0
+ },
+ "bountifulfares:tiffin_fill": {
+  "version": "1",
+  "flow": null
+ },
+ "smallships:server_enter_cannon_barrel": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:active_camera_in_hand_set": {
+  "version": "1",
+  "flow": 1
+ },
+ "starcatcher:open_editable_message": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:album_update_note": {
+  "version": "1",
+  "flow": 0
+ },
+ "immersive_melodies:melody_response": {
+  "version": "1",
+  "flow": 1
+ },
+ "starcatcher:fish_caught_toast": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:server_update_ground_cannon_control": {
+  "version": "1",
+  "flow": 0
+ },
+ "kaleidoscope_grilling:skewer_eating_sound": {
+  "version": "2",
+  "flow": 1
+ },
+ "travelersbackpack:action_tag": {
+  "version": "travelersbackpack",
+  "flow": 0
+ },
+ "kaleidoscope_tavern:text_open": {
+  "version": "1.0.0",
+  "flow": 1
+ },
+ "exposure:exposure_data_response": {
+  "version": "1",
+  "flow": 1
+ },
+ "kaleidoscope_tavern:text_update": {
+  "version": "1.0.0",
+  "flow": 0
+ },
+ "nexuslib:clear_cape": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:client_dockyard_recipes": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:catalog_closed": {
+  "version": "1",
+  "flow": 0
+ },
+ "immersive_melodies:open_gui_request": {
+  "version": "1",
+  "flow": 1
+ },
+ "travelersbackpack:sync_itemstack": {
+  "version": "travelersbackpack",
+  "flow": 1
+ },
+ "cosmeticarmorreworked:set_skin_toggle": {
+  "version": "5",
+  "flow": 0
+ },
+ "travelersbackpack:sync_components": {
+  "version": "travelersbackpack",
+  "flow": 1
+ },
+ "corpse:request_death_history": {
+  "version": "0",
+  "flow": 0
+ },
+ "corpse:spawn_death_particles": {
+  "version": "0",
+  "flow": 1
+ },
+ "corpse:show_corpse_inventory": {
+  "version": "0",
+  "flow": 0
+ },
+ "starcatcher:track_fish": {
+  "version": "1",
+  "flow": 0
+ },
+ "cosmeticarmorreworked:open_cosarmor_inv": {
+  "version": "5",
+  "flow": 0
+ },
+ "kaleidoscope_tavern:drink_effect_sync": {
+  "version": "1.0.0",
+  "flow": 1
+ },
+ "lootr:close_cart": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "spudaciousshops:toggle_sync_response": {
+  "version": "1",
+  "flow": null
+ },
+ "smallships:server_set_cannon_aim": {
+  "version": "1",
+  "flow": 0
+ },
+ "lootr:close_container": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "lootr:refresh_section": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "starcatcher:cb_finished_tournaments_list": {
+  "version": "1",
+  "flow": 1
+ },
+ "kaleidoscope_world_liquor:treasure_sense": {
+  "version": "1",
+  "flow": 1
+ },
+ "lootr:open_cart": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "exposure_catalog:query_exposure_thumbnail": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:exposure_data_changed": {
+  "version": "1",
+  "flow": 1
+ },
+ "smallships:client_wind_update": {
+  "version": "1",
+  "flow": 1
+ },
+ "lootr:perform_break_effect": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "travelersbackpack:retrieve_backpack": {
+  "version": "travelersbackpack",
+  "flow": 0
+ },
+ "immersive_melodies:melody_delete_request": {
+  "version": "1",
+  "flow": 0
+ },
+ "starcatcher:sb_stand_tournament_name": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:unique_sound_play_shutter_ticking": {
+  "version": "1",
+  "flow": 1
+ },
+ "lootr:request_update": {
+  "version": "lootr-1.21.0-1",
+  "flow": 0
+ },
+ "exposure_catalog:query_exposures": {
+  "version": "1",
+  "flow": 0
+ },
+ "exposure:unique_sound_stop": {
+  "version": "1",
+  "flow": 1
+ },
+ "lootr:container_status": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "spudaciousshops:shop_tab_sync": {
+  "version": "1",
+  "flow": null
+ },
+ "exposure:export_stop": {
+  "version": "1",
+  "flow": 1
+ },
+ "lootr:sync_config": {
+  "version": "lootr-1.21.0-1",
+  "flow": 1
+ },
+ "exposure:export": {
+  "version": "1",
+  "flow": 1
+ },
+ "exposure:shader_apply": {
+  "version": "1",
+  "flow": 1
+ },
+ "vanillabackport:client_update_spear_swing": {
+  "version": "1",
+  "flow": 1
+ },
+ "starcatcher:player_in_structures": {
+  "version": "1",
+  "flow": 1
+ },
+ "immersive_melodies:melody_list_message": {
+  "version": "1",
+  "flow": 1
+ },
+ "travelersbackpack:supporter_badge_clientbound": {
+  "version": "travelersbackpack",
+  "flow": 1
+ },
+ "travelersbackpack:slots": {
+  "version": "travelersbackpack",
+  "flow": 0
+ },
+ "exposure:delete_exposure": {
+  "version": "1",
+  "flow": 0
+ },
+ "vanillabackport:serverbound_select_bundle_item": {
+  "version": "1",
+  "flow": 0
+ }
+}

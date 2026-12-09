@@ -1,0 +1,32 @@
+{
+  "host": "146.59.139.188",
+  "port": 25565,
+  "version": "1.21.1",
+  "playersFile": "players.json",
+
+  "maxConcurrent": 5,
+  "joinDelayMs": [3000, 9000],
+  "sessionDurationMin": [2, 10],
+
+  "auth": {
+    "enabled": false,
+    "registerCommand": "/register {password} {password}",
+    "loginCommand": "/login {password}",
+    "defaultPassword": "ChangeMoi123!",
+    "delayMs": [1500, 4000]
+  },
+
+  "behavior": {
+    "wander": true,
+    "chat": false,
+    "chatIntervalMs": [20000, 60000],
+    "chatMessages": [
+      "salut",
+      "quelqu'un a du fer ?",
+      "je suis perdu lol",
+      "gg",
+      "on va au nether ?",
+      "qui veut trade ?"
+    ]
+  }
+}
