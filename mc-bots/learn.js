@@ -18,7 +18,7 @@ function connectOnce() {
   learnedSomething = false;
   console.log(`\n===== ITERATION ${iteration} (${Object.keys(channels).length} canaux connus) =====`);
   const bot = mineflayer.createBot({
-    host: process.env.MC_HOST || '146.59.139.188',
+    host: process.env.MC_HOST || '127.0.0.1',
     port: parseInt(process.env.MC_PORT || '25565', 10),
     username: 'TestBotDevin', auth: 'offline', version: '1.21.1',
     brand: 'neoforge',

@@ -10,7 +10,7 @@ const nf = require('./nfclient');
 
 const name = process.argv[2];
 if (!name) { console.error('usage: node bot_daemon.js <pseudo>'); process.exit(2); }
-const host = process.env.MC_HOST || '146.59.139.188';
+const host = process.env.MC_HOST || '127.0.0.1';
 const port = parseInt(process.env.MC_PORT || '25565', 10);
 const botdir = process.env.MCSTAT_BOTDIR || path.join(os.homedir(), '.local/share/mcstat/bots');
 fs.mkdirSync(botdir, { recursive: true });

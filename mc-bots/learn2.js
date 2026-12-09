@@ -6,7 +6,7 @@ const net = require('net');
 const mineflayer = require('mineflayer');
 const { buildQueryResponse, parseSetupFailed, componentInfo } = require('./nfproto');
 
-const HOST = process.env.MC_HOST || '146.59.139.188';
+const HOST = process.env.MC_HOST || '127.0.0.1';
 const PORT = parseInt(process.env.MC_PORT || '25565', 10);
 const STATE_FILE = path.join(__dirname, 'channels.json');
 const channels = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};

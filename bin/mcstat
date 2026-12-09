@@ -13,7 +13,7 @@ import time
 from collections import deque
 from pathlib import Path
 
-DEFAULT_HOST = "146.59.139.188"
+DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 25565
 PROTOCOL_VERSION = 47
 PING_SCALE_MS = 250  # pleine échelle des barres de ping
