@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """mcstat — statut d'un serveur Minecraft (Server List Ping), sans dépendances."""
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 import argparse
 import json
 import os
 import random
+import re
 import socket
 import struct
 import subprocess
@@ -500,6 +501,49 @@ def cmd_bot(args_cmd):
         c = C_GREEN if fails == 0 else C_YELLOW
         print(f"{fg(*c)}{ok}/{count} connexions réussies{RESET}")
     return 1 if fails == count else 0
+
+
+def cmd_create(args_cmd):
+    """mcstat create <pseudo> [mdp] [--stay] — crée un compte (/register) puis quitte."""
+    stay = "--stay" in args_cmd
+    args_cmd = [a for a in args_cmd if a != "--stay"]
+    if not args_cmd:
+        print(f"{fg(*C_RED)}usage : mcstat create <pseudo> [mdp] [--stay]{RESET}")
+        return 2
+    pseudo = args_cmd[0]
+    password = args_cmd[1] if len(args_cmd) > 1 else gen_password()
+    if not re.fullmatch(r"[A-Za-z0-9_]{3,16}", pseudo):
+        print(f"{fg(*C_RED)}pseudo invalide : {pseudo} (3-16 chars, lettres/chiffres/_){RESET}")
+        return 2
+    if pseudo in running_bots():
+        print(f"{fg(*C_YELLOW)}{pseudo} est déjà connecté — compte existant{RESET}")
+        return 1
+    if connect_bot(pseudo, password) != 0:
+        return 1
+    # le daemon gère /register ou /login selon la demande du serveur
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        st = bot_status(pseudo)
+        authed, state = st.get("authed"), st.get("state")
+        if authed:
+            kind = (f"{fg(*C_GREEN)}compte créé{RESET}" if authed == "registered"
+                    else f"{fg(*C_YELLOW)}compte existant, connecté{RESET}")
+            print(f"{kind} — {BOLD}{pseudo}{RESET}  mdp : {fg(*C_CYAN)}{password}{RESET}")
+            if stay:
+                print(f"{fg(*C_DIM)}{pseudo} reste en jeu{RESET}")
+            else:
+                stop_bot(pseudo)
+                print(f"{fg(*C_DIM)}{pseudo} déconnecté{RESET}")
+            return 0
+        if state in ("kicked", "error", "offline"):
+            print(f"{fg(*C_RED)}✗ {pseudo} : {state} — {st.get('reason', '')}{RESET}")
+            return 1
+        time.sleep(1)
+    print(f"{fg(*C_YELLOW)}pas de confirmation d'auth en 30 s{RESET} "
+          f"{fg(*C_DIM)}(serveur sans plugin d'auth ?){RESET}")
+    if not stay:
+        stop_bot(pseudo)
+    return 1
 
 
 def cmd_msg(args_cmd):
@@ -1065,7 +1109,7 @@ def main():
     p.add_argument("--histo", action="store_true",
                    help="affiche l'historique des joueurs vus et quitte")
     p.add_argument("cmd", nargs="*",
-                   help="commande bot : bot <pseudo> [mdp] [n]|bot stop, bots, msg <texte>, chat [-f]")
+                   help="sous-commandes : bot, bots, create, msg, chat, run, histo, server, vpn, connect, disconnect")
     args = p.parse_args()
     h0, p0 = server_addr()
     args.host = args.host or h0
@@ -1073,6 +1117,7 @@ def main():
 
     if args.cmd:
         dispatch = {"bot": cmd_bot, "bots": lambda _: cmd_bots(),
+                    "create": cmd_create,
                     "msg": cmd_msg, "chat": cmd_chat, "run": cmd_run,
                     "histo": cmd_histo,
                     "server": cmd_server,
@@ -1082,7 +1127,7 @@ def main():
         fn = dispatch.get(args.cmd[0])
         if fn is None:
             print(f"{fg(*C_RED)}commande inconnue : {args.cmd[0]}{RESET}  "
-                  f"(bot, bots, msg, chat, run, histo, server, vpn)")
+                  f"(bot, bots, create, msg, chat, run, histo, server, vpn)")
             sys.exit(2)
         sys.exit(fn(args.cmd[1:]))
 

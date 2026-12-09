@@ -66,7 +66,13 @@ bot.on('message', (msg, pos) => {
     }
     if (/use \/register|\/register <pass/i.test(text)) { tryAuth('register'); return; }
     if (/authenticate|\/login/i.test(text)) { tryAuth('login'); return; }
-    if (/logged in|authenticated|successfully registered/i.test(text)) authed = true;
+    if (/successfully registered/i.test(text)) {
+      authed = true;
+      setStatus('spawned', { authed: 'registered' });
+    } else if (/logged in|authenticated/i.test(text)) {
+      authed = true;
+      setStatus('spawned', { authed: 'login' });
+    }
   }
 });
 bot.on('playerJoined', (p) => { if (p.username !== name) logChat('join', p.username, 'a rejoint'); });

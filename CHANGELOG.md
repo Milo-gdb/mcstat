@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-09
+
+- `mcstat create <pseudo> [mdp] [--stay]` : crée un compte bot via `/register`,
+  attend la confirmation d'auth puis déconnecte (mdp généré si omis)
+- `bot_daemon.js` expose le mode d'auth dans le status (`authed: registered|login`)
+
 ## [1.0.0] - 2026-12-09
 
 Première version publiée.

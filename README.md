@@ -70,6 +70,8 @@ mcstat histo                # historique : sessions, temps de jeu, en ligne
 mcstat histo <pseudo>       # sessions détaillées d'un joueur
 mcstat histo clear          # purge l'historique
 
+mcstat create <pseudo> [mdp]  # crée un compte (/register) puis déconnecte
+mcstat create X mdp --stay  # …et le laisse en jeu
 mcstat bot <pseudo> [mdp]   # connecte un bot en jeu
 mcstat bot stop [pseudo]    # déconnecte un/tous les bots
 mcstat run bot <n> [délai]  # vague de n bots générés (défaut : 1 / 15 s)
