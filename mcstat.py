@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """mcstat — statut d'un serveur Minecraft (Server List Ping), sans dépendances."""
 
+__version__ = "1.0.0"
+
 import argparse
 import json
 import os
@@ -42,13 +44,17 @@ def server_addr():
 
 
 def _find_bot_runner():
-    """Localise bot_daemon.js : $MCSTAT_BOT_RUNNER > <repo>/mc-bots > ~/development/mc-bots."""
+    """Localise bot_daemon.js : $MCSTAT_BOT_RUNNER > repo > share > ~/development."""
     env = os.environ.get("MCSTAT_BOT_RUNNER")
     if env:
         return Path(env)
-    repo = Path(os.path.realpath(__file__)).parent.parent / "mc-bots" / "bot_daemon.js"
-    if repo.exists():
-        return repo
+    here = Path(os.path.realpath(__file__)).parent
+    for cand in (here / "mc-bots" / "bot_daemon.js",          # clone du repo
+                 here.parent / "mc-bots" / "bot_daemon.js",   # ancien layout bin/
+                 LOG_DIR / "mc-bots" / "bot_daemon.js",       # install pip
+                 Path.home() / "development/mc-bots/bot_daemon.js"):
+        if cand.exists():
+            return cand
     return Path.home() / "development/mc-bots/bot_daemon.js"
 
 
@@ -1048,6 +1054,7 @@ def main():
         prog="mcstat",
         description="Statut d'un serveur Minecraft : en ligne, joueurs, latence.",
     )
+    p.add_argument("--version", action="version", version=f"mcstat {__version__}")
     p.add_argument("--host", help="défaut : voir `mcstat server`")
     p.add_argument("--port", type=int, help="défaut : voir `mcstat server`")
     p.add_argument("-w", "--watch", type=float, nargs="?", const=5.0, metavar="SEC",

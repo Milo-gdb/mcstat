@@ -13,7 +13,7 @@ done
 
 # mcstat dans ~/.local/bin
 mkdir -p "$HOME/.local/bin"
-ln -sf "$PWD/bin/mcstat" "$HOME/.local/bin/mcstat"
+ln -sf "$PWD/mcstat.py" "$HOME/.local/bin/mcstat"
 
-echo "OK — mcstat -> $HOME/.local/bin/mcstat"
+echo "OK — mcstat -> $HOME/.local/bin/mcstat (version $(python3 -c 'import mcstat; print(mcstat.__version__)' 2>/dev/null || echo '?'))"
 command -v mcstat >/dev/null || echo "note : ajoute ~/.local/bin à ton PATH si besoin"

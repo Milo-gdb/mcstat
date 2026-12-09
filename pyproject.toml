@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcstat-cli"
+version = "1.0.0"
+description = "Statut d'un serveur Minecraft (Server List Ping) + bots mineflayer NeoForge"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Milo-gdb"}]
+
+[project.scripts]
+mcstat = "mcstat:main"
+
+[tool.setuptools]
+py-modules = ["mcstat"]
