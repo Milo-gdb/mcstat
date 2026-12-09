@@ -25,6 +25,22 @@ TAGS_FILE = LOG_DIR / "tags.json"  # pseudo -> rôle, ex. {"3440p": "admin"}
 BOT_DIR = LOG_DIR / "bots"         # sockets + logs des bots
 BOTS_FILE = LOG_DIR / "bots.json"  # registre pseudo -> {pid, started}
 ACCOUNTS_FILE = LOG_DIR / "accounts.json"  # comptes créés : pseudo -> {pw, first_seen, last_seen}
+CONFIG_FILE = LOG_DIR / "config.json"      # serveur observé : {"host": ..., "port": ...}
+
+
+def load_config():
+    try:
+        return json.loads(CONFIG_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def server_addr():
+    """(host, port) effectifs : config.json > défauts intégrés."""
+    cfg = load_config()
+    return cfg.get("host") or DEFAULT_HOST, cfg.get("port") or DEFAULT_PORT
+
+
 def _find_bot_runner():
     """Localise bot_daemon.js : $MCSTAT_BOT_RUNNER > <repo>/mc-bots > ~/development/mc-bots."""
     env = os.environ.get("MCSTAT_BOT_RUNNER")
@@ -357,8 +373,9 @@ def spawn_bot(pseudo, password=None):
             pass
     env = dict(os.environ)
     env["MCSTAT_BOTDIR"] = str(BOT_DIR)
-    env["MC_HOST"] = os.environ.get("MC_HOST", DEFAULT_HOST)
-    env["MC_PORT"] = os.environ.get("MC_PORT", str(DEFAULT_PORT))
+    h, p = server_addr()
+    env["MC_HOST"] = os.environ.get("MC_HOST", h)
+    env["MC_PORT"] = os.environ.get("MC_PORT", str(p))
     if password:
         env["MC_BOT_PASSWORD"] = password
     proc = subprocess.Popen(
@@ -723,6 +740,41 @@ def cmd_vpn(args_cmd):
     return 1
 
 
+def cmd_server(args_cmd):
+    """mcstat server — affiche ; mcstat server <ip>[:port] — définit ; reset — défaut."""
+    if not args_cmd:
+        h, p = server_addr()
+        src = f"config {CONFIG_FILE}" if load_config().get("host") else "défaut intégré"
+        print(f"{fg(*C_CYAN)}{h}:{p}{RESET}  {fg(*C_DIM)}({src}){RESET}")
+        return 0
+    if args_cmd[0] == "reset":
+        try:
+            CONFIG_FILE.unlink()
+        except OSError:
+            pass
+        print(f"{fg(*C_DIM)}config effacée — retour au défaut {DEFAULT_HOST}:{DEFAULT_PORT}{RESET}")
+        return 0
+    host = args_cmd[0]
+    port = DEFAULT_PORT
+    if ":" in host:
+        host, _, ps = host.partition(":")
+        if ps:
+            args_cmd = [args_cmd[0], ps]
+    if len(args_cmd) > 1:
+        try:
+            port = int(args_cmd[1])
+        except ValueError:
+            print(f"{fg(*C_RED)}port invalide : {args_cmd[1]}{RESET}")
+            return 2
+    if not host or not 1 <= port <= 65535:
+        print(f"{fg(*C_RED)}usage : mcstat server <ip>[:port] | mcstat server reset{RESET}")
+        return 2
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG_FILE.write_text(json.dumps({"host": host, "port": port}, indent=1))
+    print(f"{fg(*C_GREEN)}serveur défini : {host}:{port}{RESET}  {fg(*C_DIM)}({CONFIG_FILE}){RESET}")
+    return 0
+
+
 def cmd_bots():
     live = running_bots()
     w = wave_status()
@@ -910,8 +962,8 @@ def main():
         prog="mcstat",
         description="Statut d'un serveur Minecraft : en ligne, joueurs, latence.",
     )
-    p.add_argument("--host", default=DEFAULT_HOST, help=f"défaut : {DEFAULT_HOST}")
-    p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"défaut : {DEFAULT_PORT}")
+    p.add_argument("--host", help="défaut : voir `mcstat server`")
+    p.add_argument("--port", type=int, help="défaut : voir `mcstat server`")
     p.add_argument("-w", "--watch", type=float, nargs="?", const=5.0, metavar="SEC",
                    help="rafraîchit en boucle (défaut 5 s)")
     p.add_argument("-n", "--pings", type=int, default=3, help="nombre de pings (défaut 3)")
@@ -922,18 +974,22 @@ def main():
     p.add_argument("cmd", nargs="*",
                    help="commande bot : bot <pseudo> [mdp] [n]|bot stop, bots, msg <texte>, chat [-f]")
     args = p.parse_args()
+    h0, p0 = server_addr()
+    args.host = args.host or h0
+    args.port = args.port or p0
 
     if args.cmd:
         dispatch = {"bot": cmd_bot, "bots": lambda _: cmd_bots(),
                     "msg": cmd_msg, "chat": cmd_chat, "run": cmd_run,
                     "histo": lambda _: print_histo() or 0,
+                    "server": cmd_server,
                     "vpn": cmd_vpn,
                     "connect": lambda a: cmd_vpn(["connect"]) if a and a[0] == "vpn" else 2,
                     "disconnect": lambda a: cmd_vpn(["disconnect"]) if a and a[0] == "vpn" else 2}
         fn = dispatch.get(args.cmd[0])
         if fn is None:
             print(f"{fg(*C_RED)}commande inconnue : {args.cmd[0]}{RESET}  "
-                  f"(bot, bots, msg, chat)")
+                  f"(bot, bots, msg, chat, run, histo, server, vpn)")
             sys.exit(2)
         sys.exit(fn(args.cmd[1:]))
 

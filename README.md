@@ -15,6 +15,18 @@ cd mcstat
 `bin/mcstat` dans `~/.local/bin`. Le daemon de bots est localisé automatiquement
 (`<repo>/mc-bots/bot_daemon.js`) ; sinon, `$MCSTAT_BOT_RUNNER` permet de le surcharger.
 
+## Serveur observé
+
+```bash
+mcstat server                  # affiche le serveur configuré
+mcstat server 1.2.3.4          # définit l'IP (port 25565)
+mcstat server 1.2.3.4:25570    # IP + port
+mcstat server reset            # retour au défaut intégré
+```
+
+Persisté dans `~/.local/share/mcstat/config.json` et aussi transmis aux bots.
+Priorité : `--host`/`--port` > config > défaut intégré.
+
 ## Usage
 
 ```bash
