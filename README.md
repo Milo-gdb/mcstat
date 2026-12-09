@@ -79,6 +79,7 @@ mcstat bots                 # bots actifs + vague en cours
 mcstat msg <texte>          # fait parler les bots
 mcstat chat [-f]            # chat relayé par les bots
 mcstat vpn|connect vpn|disconnect vpn   # Cloudflare WARP
+mcstat doctor               # diagnostic : deps, daemon, config, serveur
 ```
 
 ## Données

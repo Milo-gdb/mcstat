@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0] - 2026-12-09
+
+- `mcstat doctor` : diagnostic d'installation (python3/node/npm/warp-cli,
+  daemon + mineflayer + channels.json, données, joignabilité du serveur) —
+  sortie ✓/~ /✗, exit 1 sur erreur
+- `warp()` : erreurs propres si warp-cli absent ou démon arrêté (plus de traceback)
+
 ## [1.1.0] - 2026-12-09
 
 - `mcstat create <pseudo> [mdp] [--stay]` : crée un compte bot via `/register`,

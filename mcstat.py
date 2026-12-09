@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mcstat — statut d'un serveur Minecraft (Server List Ping), sans dépendances."""
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 import argparse
 import json
@@ -755,8 +755,13 @@ def cmd_run(args_cmd):
 # --------------------------------------------------------------- vpn (cloudflare warp)
 
 def warp(args_extra):
-    r = subprocess.run(["warp-cli", "--accept-tos", *args_extra],
-                       capture_output=True, text=True, timeout=20)
+    try:
+        r = subprocess.run(["warp-cli", "--accept-tos", *args_extra],
+                           capture_output=True, text=True, timeout=20)
+    except FileNotFoundError:
+        return "warp-cli introuvable (installe Cloudflare WARP)", 127
+    except subprocess.TimeoutExpired:
+        return "warp-cli ne répond pas (démon warp-svc arrêté ?)", 124
     return (r.stdout + r.stderr).strip(), r.returncode
 
 
@@ -802,6 +807,51 @@ def cmd_histo(args_cmd):
         return 0
     print_histo(args_cmd[0] if args_cmd else None)
     return 0
+
+
+def cmd_doctor(_args):
+    """mcstat doctor — vérifie l'installation : dépendances, daemon, config, serveur."""
+    import shutil
+    checks = []
+
+    def add(label, level, hint=""):
+        checks.append((label, level, hint))
+
+    add("python3", "ok" if sys.version_info >= (3, 9) else "fail",
+        sys.version.split()[0] + " (>= 3.9)")
+    add("node", "ok" if shutil.which("node") else "fail", "requis pour les bots")
+    add("npm", "ok" if shutil.which("npm") else "fail", "requis pour les bots")
+    add("warp-cli", "ok" if shutil.which("warp-cli") else "warn", "optionnel — mcstat vpn")
+    add("bot_daemon.js", "ok" if BOT_RUNNER.exists() else "fail", str(BOT_RUNNER))
+    add("mineflayer", "ok" if (BOT_RUNNER.parent / "node_modules" / "mineflayer").exists()
+        else "fail", "cd mc-bots && npm ci")
+    add("channels.json", "ok" if (BOT_RUNNER.parent / "channels.json").exists()
+        else "warn", "requis pour serveurs NeoForge (learn2.js)")
+    try:
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        t = LOG_DIR / ".write_test"
+        t.write_text("x")
+        t.unlink()
+        add("répertoire de données", "ok", str(LOG_DIR))
+    except OSError as e:
+        add("répertoire de données", "fail", str(e))
+    h, p = server_addr()
+    try:
+        socket.create_connection((h, p), timeout=4).close()
+        add(f"serveur {h}:{p}", "ok", "joignable")
+    except OSError as e:
+        add(f"serveur {h}:{p}", "warn", str(e))
+
+    marks = {"ok": (C_GREEN, "✓"), "warn": (C_YELLOW, "~"), "fail": (C_RED, "✗")}
+    for label, level, hint in checks:
+        c, m = marks[level]
+        print(f"  {fg(*c)}{m}{RESET} {label:<30}{fg(*C_DIM)}{hint}{RESET}")
+    fails = sum(1 for _, l, _ in checks if l == "fail")
+    warns = sum(1 for _, l, _ in checks if l == "warn")
+    c = C_RED if fails else (C_YELLOW if warns else C_GREEN)
+    msg = "tout est OK" if not fails and not warns else f"{fails} erreur(s), {warns} avertissement(s)"
+    print(f"\n{fg(*c)}{msg}{RESET}")
+    return 1 if fails else 0
 
 
 def cmd_server(args_cmd):
@@ -1109,7 +1159,7 @@ def main():
     p.add_argument("--histo", action="store_true",
                    help="affiche l'historique des joueurs vus et quitte")
     p.add_argument("cmd", nargs="*",
-                   help="sous-commandes : bot, bots, create, msg, chat, run, histo, server, vpn, connect, disconnect")
+                   help="sous-commandes : bot, bots, create, msg, chat, run, histo, server, vpn, connect, disconnect, doctor")
     args = p.parse_args()
     h0, p0 = server_addr()
     args.host = args.host or h0
@@ -1121,13 +1171,14 @@ def main():
                     "msg": cmd_msg, "chat": cmd_chat, "run": cmd_run,
                     "histo": cmd_histo,
                     "server": cmd_server,
+                    "doctor": cmd_doctor,
                     "vpn": cmd_vpn,
                     "connect": lambda a: cmd_vpn(["connect"]) if a and a[0] == "vpn" else 2,
                     "disconnect": lambda a: cmd_vpn(["disconnect"]) if a and a[0] == "vpn" else 2}
         fn = dispatch.get(args.cmd[0])
         if fn is None:
             print(f"{fg(*C_RED)}commande inconnue : {args.cmd[0]}{RESET}  "
-                  f"(bot, bots, create, msg, chat, run, histo, server, vpn)")
+                  f"(bot, bots, create, msg, chat, run, histo, server, vpn, doctor)")
             sys.exit(2)
         sys.exit(fn(args.cmd[1:]))
 
